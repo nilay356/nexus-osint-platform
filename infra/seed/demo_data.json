@@ -1,0 +1,271 @@
+{
+  "users": [
+    {
+      "id": "24d3f24a-e232-553e-9b38-d6f40f1bfd6a",
+      "email": "admin@example.com",
+      "password_hash": "DEMO-NOT-A-REAL-HASH",
+      "full_name": "Demo Admin",
+      "role": "admin",
+      "is_active": true
+    },
+    {
+      "id": "3366cb1c-bd88-5094-b161-47348038e084",
+      "email": "analyst@example.com",
+      "password_hash": "DEMO-NOT-A-REAL-HASH",
+      "full_name": "Demo Analyst",
+      "role": "analyst",
+      "is_active": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "d97a336a-9bd3-5b21-b280-1db8de5c931b",
+      "name": "Demo DNS",
+      "url": "https://example.com/dns",
+      "kind": "dns",
+      "reliability": 80,
+      "meta": {}
+    },
+    {
+      "id": "7110484e-7a99-5263-9433-f279c5e52286",
+      "name": "Demo WHOIS",
+      "url": "https://example.com/whois",
+      "kind": "whois",
+      "reliability": 70,
+      "meta": {}
+    },
+    {
+      "id": "d327cc98-6577-5a50-99e5-a980e49fcc9c",
+      "name": "Demo Breach Corpus",
+      "url": "https://example.org/breaches",
+      "kind": "breach",
+      "reliability": 60,
+      "meta": {}
+    },
+    {
+      "id": "cc4cd588-c69d-5ffc-a046-896c06463984",
+      "name": "Manual (analyst)",
+      "url": null,
+      "kind": "manual",
+      "reliability": 50,
+      "meta": {}
+    }
+  ],
+  "entities": [
+    {
+      "id": "a5c8883d-27f2-58d7-9049-7379dafabeb6",
+      "type": "domain",
+      "name": "portal.example.com",
+      "normalized_name": "portal.example.com",
+      "description": "Demo customer portal (synthetic)",
+      "risk_score": 35,
+      "tags": [
+        "demo",
+        "web"
+      ],
+      "meta": {
+        "asn": "AS64496"
+      },
+      "created_by": "3366cb1c-bd88-5094-b161-47348038e084",
+      "deleted_at": null
+    },
+    {
+      "id": "ae1c478c-db53-571a-a13d-63553da2992a",
+      "type": "ip",
+      "name": "192.0.2.1",
+      "normalized_name": "192.0.2.1",
+      "description": "Demo host (TEST-NET-1)",
+      "risk_score": 55,
+      "tags": [
+        "demo",
+        "infra"
+      ],
+      "meta": {
+        "ptr": "host1.example.com"
+      },
+      "created_by": "3366cb1c-bd88-5094-b161-47348038e084",
+      "deleted_at": null
+    },
+    {
+      "id": "9f4254d4-70d3-5c67-aae7-c0470e2b0971",
+      "type": "organization",
+      "name": "Example Org",
+      "normalized_name": "example org",
+      "description": "Demo organization",
+      "risk_score": 10,
+      "tags": [
+        "demo"
+      ],
+      "meta": {
+        "domain": "example.org"
+      },
+      "created_by": "3366cb1c-bd88-5094-b161-47348038e084",
+      "deleted_at": null
+    },
+    {
+      "id": "a7a384e6-518f-567f-8639-17fc904b450f",
+      "type": "person",
+      "name": "J. Doe",
+      "normalized_name": "j. doe",
+      "description": "Synthetic persona for UI demos",
+      "risk_score": 20,
+      "tags": [
+        "demo",
+        "persona"
+      ],
+      "meta": {
+        "email": "user@example.com"
+      },
+      "created_by": "3366cb1c-bd88-5094-b161-47348038e084",
+      "deleted_at": null
+    },
+    {
+      "id": "4f974491-82f7-573e-8d1e-d650b75e06db",
+      "type": "breach",
+      "name": "ExampleBreach-2026",
+      "normalized_name": "examplebreach-2026",
+      "description": "Synthetic breach fixture",
+      "risk_score": 75,
+      "tags": [
+        "demo",
+        "breach"
+      ],
+      "meta": {
+        "source": "breach.example.net"
+      },
+      "created_by": "24d3f24a-e232-553e-9b38-d6f40f1bfd6a",
+      "deleted_at": null
+    },
+    {
+      "id": "1878ef52-b272-555c-bf55-ace6ccc7d9e9",
+      "type": "domain",
+      "name": "old.example.net",
+      "normalized_name": "old.example.net",
+      "description": "Soft-deleted demo row",
+      "risk_score": 5,
+      "tags": [
+        "demo"
+      ],
+      "meta": {},
+      "created_by": "3366cb1c-bd88-5094-b161-47348038e084",
+      "deleted_at": "2026-01-02T00:00:00+00:00"
+    }
+  ],
+  "observations": [
+    {
+      "id": "37369e6f-95db-54ed-a26d-09aabdb6528f",
+      "entity_id": "a5c8883d-27f2-58d7-9049-7379dafabeb6",
+      "source_id": "d97a336a-9bd3-5b21-b280-1db8de5c931b",
+      "content": "portal.example.com resolves to 192.0.2.1 (demo)",
+      "confidence": 90,
+      "meta": {}
+    },
+    {
+      "id": "9d77cd11-6077-5200-ac5a-3c8991705212",
+      "entity_id": "ae1c478c-db53-571a-a13d-63553da2992a",
+      "source_id": "d97a336a-9bd3-5b21-b280-1db8de5c931b",
+      "content": "198.51.100.1 seen in same demo ASN as 192.0.2.1",
+      "confidence": 70,
+      "meta": {}
+    },
+    {
+      "id": "45425337-9bf0-50b0-96d3-9dad80f311b2",
+      "entity_id": "a7a384e6-518f-567f-8639-17fc904b450f",
+      "source_id": "cc4cd588-c69d-5ffc-a046-896c06463984",
+      "content": "Contact user@example.com linked to Example Org (demo)",
+      "confidence": 60,
+      "meta": {}
+    },
+    {
+      "id": "118078d1-cdfe-591d-ac2d-b558f5810f00",
+      "entity_id": "4f974491-82f7-573e-8d1e-d650b75e06db",
+      "source_id": "d327cc98-6577-5a50-99e5-a980e49fcc9c",
+      "content": "203.0.113.1 appears in synthetic breach sample",
+      "confidence": 65,
+      "meta": {}
+    }
+  ],
+  "relationships": [
+    {
+      "id": "d35969a4-a09b-5258-af37-d55f17cb1cb6",
+      "source_id": "a5c8883d-27f2-58d7-9049-7379dafabeb6",
+      "target_id": "ae1c478c-db53-571a-a13d-63553da2992a",
+      "relation_type": "points_to",
+      "strength": 85,
+      "evidence": "Demo DNS fixture",
+      "created_by": "3366cb1c-bd88-5094-b161-47348038e084"
+    },
+    {
+      "id": "d91d898f-efc2-5d91-9199-6bde09d5137b",
+      "source_id": "a7a384e6-518f-567f-8639-17fc904b450f",
+      "target_id": "9f4254d4-70d3-5c67-aae7-c0470e2b0971",
+      "relation_type": "affiliated",
+      "strength": 60,
+      "evidence": "Demo HR fixture",
+      "created_by": "3366cb1c-bd88-5094-b161-47348038e084"
+    }
+  ],
+  "investigations": [
+    {
+      "id": "ea59732a-89d7-50a7-bbe2-4d45da5f4669",
+      "title": "Demo: lookalike domain review",
+      "description": "Synthetic investigation for UI demos",
+      "status": "open",
+      "owner_id": "3366cb1c-bd88-5094-b161-47348038e084",
+      "collaborators": [],
+      "is_shared": true
+    }
+  ],
+  "investigation_entities": [
+    {
+      "id": "025a821b-40ff-520f-9e98-a942eac6686e",
+      "investigation_id": "ea59732a-89d7-50a7-bbe2-4d45da5f4669",
+      "entity_id": "a5c8883d-27f2-58d7-9049-7379dafabeb6",
+      "note": "Primary demo indicator",
+      "added_by": "3366cb1c-bd88-5094-b161-47348038e084"
+    }
+  ],
+  "saved_searches": [
+    {
+      "id": "00e1cf33-82e8-549b-870d-2724d5e747e1",
+      "user_id": "3366cb1c-bd88-5094-b161-47348038e084",
+      "query": "portal.example.com",
+      "filters": {
+        "type": "domain"
+      },
+      "notify": true
+    }
+  ],
+  "watchlists": [
+    {
+      "id": "a0b25405-14d8-5982-87c0-33ffb6f85a2f",
+      "user_id": "3366cb1c-bd88-5094-b161-47348038e084",
+      "name": "Demo brand watch",
+      "description": "Synthetic watchlist",
+      "cadence": "daily",
+      "enabled": true,
+      "webhook_url": null
+    }
+  ],
+  "watchlist_items": [
+    {
+      "id": "67141573-5f1b-52c3-9bf6-094d42b52a76",
+      "watchlist_id": "a0b25405-14d8-5982-87c0-33ffb6f85a2f",
+      "entity_id": "a5c8883d-27f2-58d7-9049-7379dafabeb6",
+      "threshold": 30,
+      "last_notified_at": null
+    }
+  ],
+  "notifications": [
+    {
+      "id": "1082df0d-ee48-5ea4-99ff-8e6faa656d70",
+      "user_id": "3366cb1c-bd88-5094-b161-47348038e084",
+      "kind": "system",
+      "title": "Welcome to the NEXUS demo",
+      "body": "Synthetic notification; no real data.",
+      "ref_type": null,
+      "ref_id": null,
+      "is_read": false
+    }
+  ]
+}

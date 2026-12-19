@@ -1,0 +1,60 @@
+{
+  "settings": {
+    "index": "nexus_entities_v1",
+    "analysis": {
+      "analyzer": {
+        "nexus_standard": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["lowercase", "asciifolding"]
+        },
+        "nexus_edge_ngram": {
+          "type": "custom",
+          "tokenizer": "nexus_edge_tokenizer",
+          "filter": ["lowercase", "asciifolding"]
+        }
+      },
+      "tokenizer": {
+        "nexus_edge_tokenizer": {
+          "type": "edge_ngram",
+          "min_gram": 2,
+          "max_gram": 20,
+          "token_chars": ["letter", "digit"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "entity_id": { "type": "keyword" },
+      "type": {
+        "type": "keyword"
+      },
+      "name": {
+        "type": "text",
+        "analyzer": "nexus_standard",
+        "fields": {
+          "keyword": { "type": "keyword" },
+          "edge": { "type": "text", "analyzer": "nexus_edge_ngram", "search_analyzer": "nexus_standard" }
+        }
+      },
+      "normalized_name": { "type": "keyword" },
+      "description": {
+        "type": "text",
+        "analyzer": "nexus_standard"
+      },
+      "tags": { "type": "keyword" },
+      "tags_text": { "type": "text", "analyzer": "nexus_standard" },
+      "risk_score": { "type": "byte" },
+      "observations_text": { "type": "text", "analyzer": "nexus_standard" },
+      "updated_at": { "type": "date" },
+      "name_suggest": {
+        "type": "completion",
+        "analyzer": "simple",
+        "preserve_separators": true,
+        "max_input_length": 100
+      }
+    }
+  }
+}

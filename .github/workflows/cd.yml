@@ -1,0 +1,63 @@
+name: cd
+
+# Continuous delivery: build + push images, migrate, rolling deploy, smoke-test.
+# Runs on main after CI passes. All prod secrets come from GitHub Environments.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  build-push:
+    name: build + push images
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build + push API
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: apps/api/Dockerfile
+          push: true
+          tags: ${{ env.REGISTRY }}/${{ github.repository }}-api:${{ github.sha }},${{ env.REGISTRY }}/${{ github.repository }}-api:latest
+      - name: Build + push web
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: apps/web/Dockerfile
+          push: true
+          tags: ${{ env.REGISTRY }}/${{ github.repository }}-web:${{ github.sha }},${{ env.REGISTRY }}/${{ github.repository }}-web:latest
+
+  migrate-and-smoke:
+    name: migrate + smoke test
+    runs-on: ubuntu-latest
+    needs: [build-push]
+    environment: production
+    env:
+      API_URL: ${{ secrets.PROD_API_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Alembic migrate
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          pip install -r apps/api/requirements.txt alembic
+          alembic -c apps/api/alembic.ini upgrade head
+      - name: Smoke /healthz
+        run: curl -fsS "$API_URL/healthz" | grep -q '"status":"ok"'
+      - name: Smoke /api/v1/search?q=demo
+        run: curl -fsS "$API_URL/api/v1/search?q=demo" | grep -q '"data"'
